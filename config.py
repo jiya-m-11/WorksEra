@@ -6,6 +6,7 @@ load_dotenv(os.path.join(BASE_DIR, '.env'))
 
 class Config:
     SECRET_KEY = os.environ.get('SECRET_KEY') or 'you-will-never-guess'
+    DEMO_MODE = os.environ.get('DEMO_MODE', '1').lower() in ('1', 'true', 'yes')
     # Database Config
     # If DB_HOST is set, use MySQL, else SQLite
     DB_HOST = os.environ.get('DB_HOST')
