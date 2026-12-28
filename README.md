@@ -20,26 +20,17 @@ WorksEra is a full-stack Flask web application for managing HR workflows, recrui
 - **Data & Documents:** Pandas, Matplotlib, Seaborn, pdfplumber, python-docx, FPDF
 - **Frontend:** HTML5, CSS3, Bootstrap 5, JavaScript, Chart.js
 
-## Demo Credentials (Auto-Seeded)
+## Demo Access
 
-When started with a fresh database, WorksEra seeds sample accounts for evaluation:
+When `DEMO_MODE` is enabled (default for portfolio evaluation), the `/login` page provides **1-click Quick Demo Access** buttons for **Super Admin**, **HR Manager**, **Project Manager**, and **Employee** portals—no manual credential entry required.
 
-| Role | Email | Password |
-| :--- | :--- | :--- |
-| **Super Admin** | `admin@worksera.com` | `admin123` |
-| **HR Manager** | `hrmanager@worksera.com` | `hr123` |
-| **Project Manager** | `pmanager@worksera.com` | `pm123` |
-| **Employee** | `alice@worksera.com` | `Alice@123` |
-| **Employee** | `john.doe@example.com` | `John@123` |
-| **Employee** | `jane.smith@example.com` | `Jane@123` |
-
-> **Note:** On free ephemeral hosting (e.g., Render free tier), the SQLite database and uploaded files reset to this clean seeded state whenever the service restarts.
+> **Note:** On free ephemeral hosting (e.g., Render free tier), the SQLite database and uploaded files reset to a clean seeded state whenever the service restarts.
 
 ## Local Setup
 
 ```bash
 # 1. Clone the repository
-git clone <your-repo-url>
+git clone https://github.com/jiya-m-11/worksera.git
 cd worksera
 
 # 2. Create and activate a virtual environment
@@ -64,5 +55,5 @@ Open `http://127.0.0.1:5002` in your browser.
 ## Deploying on Render
 
 - **Build Command:** `pip install -r requirements.txt`
-- **Start Command:** `gunicorn "app:create_app()"` (configured in `Procfile`)
+- **Start Command:** `gunicorn --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT "app:create_app()"` (configured in `Procfile`)
 - **Environment Variables:** Set `SECRET_KEY` (and optionally `MAIL_SERVER`, `MAIL_PORT`, `MAIL_USE_TLS`, `MAIL_USERNAME`, `MAIL_PASSWORD`).
