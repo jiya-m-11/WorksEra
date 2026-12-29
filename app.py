@@ -47,6 +47,10 @@ def create_app(test_config=None):
     @app.route('/')
     def index():
         return render_template('public/home.html')
+
+    @app.route('/health')
+    def health():
+        return {'status': 'ok'}, 200
         
     # Register Custom Filters
     from services.payroll_service import PayrollService

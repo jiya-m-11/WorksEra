@@ -156,7 +156,7 @@ def init_db():
                 ]
                 for username, email, raw_pw, role in admin_accounts:
                     pw_hash = (
-                        generate_password_hash(raw_pw)
+                        generate_password_hash(raw_pw, method='pbkdf2:sha256:10000')
                         if generate_password_hash
                         else "pbkdf2:sha256:600000$dummy$hash"
                     )
@@ -186,7 +186,7 @@ def init_db():
                 for emp in employees:
                     # Generate hash for specific password
                     try:
-                        pw_hash = generate_password_hash(emp[3])
+                        pw_hash = generate_password_hash(emp[3], method='pbkdf2:sha256:10000')
                     except:
                         pw_hash = "pbkdf2:sha256:600000$dummy$hash"
 
